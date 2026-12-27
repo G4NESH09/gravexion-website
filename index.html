@@ -230,8 +230,8 @@ footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backd
 <span class="pill" id="heroEyebrow">Specially designed for MSBTE students</span>
 <h1 id="heroTitle"><span class="line">Solved PYQs,</span><span class="line blue">ready for exams.</span></h1>
 <p class="sub" id="heroSub">Gravexion is specially designed for MSBTE students — fully solved previous-year papers, notes and exam kits aligned with the MSBTE syllabus, protected in your personal library and ready whenever you study.</p>
-<a class="btn dl" href="#" data-dl-label="Download Android App"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dl-label">Download Android App</span></a>
-<div class="note" id="verNote">Free to download · Latest version</div>
+<a class="btn dl" href="#" data-dl-label="Download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dl-label">Download</span></a>
+<div class="note" id="verNote">Latest version</div>
 <a class="hero-link" href="#products">See available kits</a>
 </div>
 <div>
@@ -320,14 +320,14 @@ footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backd
 <img src="logo.png" alt="Gravexion logo">
 <h2>Get Gravexion on Android</h2>
 <p>Solved PYQs for MSBTE, protected in your own library.</p>
-<a class="btn blue dl" href="#" data-dl-label="Download Latest Version"><span class="dl-label">Download Latest Version</span></a>
+<a class="btn blue dl" href="#" data-dl-label="Download"><span class="dl-label">Download</span></a>
 <div style="color:var(--muted);font-size:14px;margin-top:12px" id="verNote2">Latest version</div>
 </div>
 </main>
 <footer><div class="wrap">
 <span><b style="color:var(--ink)">Gravexion</b> · Specially designed for MSBTE students · Aligned with the MSBTE syllabus</span>
 <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<a class="btn small blue dl" href="#" data-dl-label="Download App"><span class="dl-label">Download App</span></a>
+<a class="btn small blue dl" href="#" data-dl-label="Download"><span class="dl-label">Download</span></a>
 </div></footer>
 <script>
 const SB="https://clskxelkfrqahvxxwckr.supabase.co";
@@ -451,11 +451,8 @@ function applyAppUpdate(u){
  if(/^https:\/\//i.test(apk))
   document.querySelectorAll(".dl").forEach(b=>b.href=apk);
  if(ver){
-  document.querySelectorAll(".dl").forEach(b=>{
-   const label=b.querySelector(".dl-label");
-   if(label)label.textContent=(b.dataset.dlLabel||"Download")+" "+ver;
-  });
-  verNote.textContent="Free to download · Latest version "+ver;
+  document.querySelectorAll(".dl .dl-label").forEach(label=>label.textContent="Download");
+  verNote.textContent="Latest version "+ver;
   verNote2.textContent="Latest version "+ver;
  }
 }
