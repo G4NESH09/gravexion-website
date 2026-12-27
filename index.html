@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gravexion — Solved PYQs for MSBTE Students</title>
+<meta name="description" content="Gravexion Android app: fully solved MSBTE previous-year papers like DCCN 314318 and Mathematics for Machine Learning 314320, protected in your library. Download the latest version.">
+<meta name="theme-color" content="#0B5FFF">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0B5FFF;--ink:#101828;--muted:#52627A;--bg:#fff;--soft:#F5F8FD;--line:#E2EAF5;--green:#0E9F5D;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:clip;width:100%}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px;width:100%}
+section{scroll-margin-top:84px}
+#announce{display:none;background:var(--blue);color:#fff;text-align:center;padding:10px 16px;font-weight:650;font-size:15px}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);animation:slideDown .6s var(--ease) both}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.nav{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;transition:transform .25s var(--ease)}
+.brand:active{transform:scale(.96)}
+.brand img{width:38px;height:38px}
+.brand b{font-size:22px;letter-spacing:-.03em}
+.navlinks{display:none;align-items:center;gap:30px;margin-right:8px}
+.navlinks a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;position:relative;padding:4px 0}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.navlinks a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:750;padding:16px 30px;border-radius:14px;font-size:17px;text-align:center;transition:transform .25s var(--ease),opacity .25s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.blue{background:var(--blue)}
+.btn.small{padding:11px 20px;font-size:15px;border-radius:10px;white-space:nowrap}
+.btn svg{flex:0 0 auto;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+/* hero entrance */
+.hero{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:56px}
+.hero-copy>*{animation:riseIn .8s var(--ease) both}
+.hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.15s}
+.hero-copy>*:nth-child(3){animation-delay:.25s}.hero-copy>*:nth-child(4){animation-delay:.35s}
+.hero-copy>*:nth-child(5){animation-delay:.45s}.hero-copy>*:nth-child(6){animation-delay:.55s}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.pill{display:inline-block;border:1.5px solid #B9D2FF;background:#EFF5FF;color:#0847B8;font-weight:700;font-size:14px;padding:7px 15px;border-radius:999px}
+h1{font-size:clamp(42px,10.5vw,72px);line-height:1.04;letter-spacing:-.04em;margin:22px 0 20px;font-weight:850}
+h1 .line{display:block}
+h1 .blue{color:var(--blue)}
+.hero p.sub{color:var(--muted);font-size:clamp(17px,4.5vw,20px);max-width:540px;margin:0 0 28px}
+.hero .note{color:var(--muted);font-size:14px;margin-top:14px}
+.hero-link{display:inline-block;margin-top:20px;font-weight:750;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+/* 3D phone */
+.phone-scene{display:flex;justify-content:center;perspective:1200px;padding:10px 0;animation:phoneIn 1s var(--ease) .3s both}
+@keyframes phoneIn{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+.phone-float{animation:floaty 5s ease-in-out infinite;will-change:transform}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.phone3d{position:relative;width:min(320px,85vw);margin:0 auto;transform-style:preserve-3d;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg));transition:transform .35s var(--ease);will-change:transform}
+.phone-body{position:relative;background:#111;border-radius:40px;padding:6px;border:1px solid #333}
+
+.phone-screen{position:relative;border-radius:34px;overflow:hidden;background:#fff;aspect-ratio:9/16.5}
+.phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.phone-glare{display:none}
+.phone-cam{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#111;z-index:4}
+
+.phone-btn.b2{top:228px;height:40px}
+
+.phone-shadow{width:70%;height:26px;margin:26px auto 0;background:radial-gradient(ellipse at center,rgba(16,24,40,.28),transparent 70%);border-radius:50%;animation:shadowPulse 5s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.82);opacity:.5}}
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);padding:14px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:750;color:var(--muted);padding:0 22px;white-space:nowrap;font-size:15px}
+.marquee-track b{color:var(--blue)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:34px auto 0;text-align:center}
+.stat b{display:block;font-size:clamp(28px,7vw,42px);letter-spacing:-.03em;color:var(--blue)}
+.stat span{color:var(--muted);font-size:13px;font-weight:650}
+/* sections + reveal */
+section{padding:56px 0}
+.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,6vw,38px);letter-spacing:-.025em;line-height:1.16;margin-bottom:12px}
+.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+.lead{color:var(--muted);font-size:17px;max-width:640px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .75s var(--ease),transform .75s var(--ease);will-change:opacity,transform}
+.reveal.left{transform:translateX(-38px)}
+.reveal.right{transform:translateX(38px)}
+.reveal.zoom{transform:scale(.93)}
+.reveal.in{opacity:1;transform:none}
+.products{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px;text-align:left}
+.product,.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s var(--ease),border-color .3s}
+.product:hover,.feat:hover{transform:translateY(-5px);border-color:#B9D2FF}
+.product:active,.feat:active{transform:scale(.985)}
+.product .tag{display:inline-block;background:#EAF2FF;color:var(--blue);font-weight:750;font-size:12px;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.product h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.product p,.feat p{color:var(--muted);font-size:15px}
+.product .price{font-size:20px;font-weight:850;margin-top:14px}
+.product .strike{color:var(--muted);text-decoration:line-through;font-size:15px;font-weight:600}
+.product .off{color:var(--green);font-size:15px;font-weight:800}
+.steps{list-style:none;max-width:580px;margin:24px auto 0;text-align:left}
+.steps li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;animation:pop .6s var(--ease) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.steps span{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.story{max-width:680px;margin:0 auto;text-align:center}
+.story p{color:var(--muted);font-size:17px}
+/* FAQ accordion */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;text-align:left;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:none;border:none;font:inherit;font-weight:750;font-size:16px;color:var(--ink);text-align:left;padding:17px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faq-q .chev{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EAF2FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;transition:transform .35s var(--ease)}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{color:var(--muted);padding:0 18px 17px;font-size:15px;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s var(--ease)}
+.faq-item.open .faq-a p{opacity:1;transform:none}
+.cta{text-align:center;padding-top:64px;padding-bottom:64px}
+.cta img{width:80px;height:80px;margin:0 auto 14px;animation:floaty 4s ease-in-out infinite}
+.cta p{color:var(--muted);margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer nav{margin-left:auto}
+footer a{color:var(--muted);text-decoration:none;font-weight:600;margin-left:18px}
+footer .dl{margin-left:18px}
+@media(min-width:900px){
+ .navlinks{display:flex}
+ .hero{grid-template-columns:1.05fr .95fr;gap:56px;padding-top:72px;padding-bottom:84px}
+ .products,.grid{grid-template-columns:1fr 1fr}
+ .phone3d{width:min(340px,100%)}
+}
+
+@media(max-width:899px){
+ .phone-scene{perspective:none;padding:4px 0}
+ .phone3d{transform:none!important;transition:none}
+ .phone-float{animation:none}
+ .phone-shadow{animation:none;opacity:.55}
+ .phone-glare{display:none}
+ .reveal.left,.reveal.right{transform:translateY(24px)}
+ .reveal{transform:translateY(24px)}
+ .reveal.in{transform:none}
+}
+@media(max-width:430px){
+ .brand b{font-size:20px}.brand img{width:34px;height:34px}
+ .btn.small{padding:10px 14px;font-size:14px}
+ .hero{padding-top:34px;gap:36px}
+ .hero .btn,.cta .btn{width:100%}
+ section{padding:46px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+ .phone3d{transform:none}
+}
+
+/* ===== Glassmorphism redesign ===== */
+:root{--glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.65);--glass-shadow:0 8px 32px rgba(11,95,255,.14)}
+body{background:linear-gradient(160deg,#EAF3FF 0%,#F7FBFF 38%,#E3EEFF 72%,#EEF6FF 100%);min-height:100vh}
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.65;will-change:transform}
+.bg-blobs i:nth-child(1){width:520px;height:520px;background:#8FBEFF;top:-160px;left:-120px;animation:blobFloat 14s ease-in-out infinite}
+.bg-blobs i:nth-child(2){width:460px;height:460px;background:#B9D9FF;top:32%;right:-170px;animation:blobFloat 18s ease-in-out infinite reverse}
+.bg-blobs i:nth-child(3){width:420px;height:420px;background:#D6E9FF;bottom:-180px;left:22%;animation:blobFloat 16s ease-in-out infinite}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(36px,-28px) scale(1.08)}}
+header{background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--glass-border)}
+.pill{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.btn{background:rgba(16,24,40,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(16,24,40,.22)}
+.btn.blue{background:rgba(11,95,255,.82)}
+.marquee{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border)}
+.alt{background:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border)}
+.product,.feat,.faq-item,.stat{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.stat{border-radius:18px;padding:18px 8px}
+.product:hover,.feat:hover{background:var(--glass-strong)}
+.product .tag,.faq-q .chev{background:rgba(234,242,255,.75);border:1px solid var(--glass-border)}
+.steps li{border-bottom:1px solid rgba(255,255,255,.6)}
+.steps .n{background:rgba(11,95,255,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.5);box-shadow:0 6px 18px rgba(11,95,255,.3)}
+.phone-body{background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(210,230,255,.45));backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px rgba(11,95,255,.25),inset 0 1px 0 rgba(255,255,255,.9);padding:10px;border-radius:44px}
+.phone-screen{border-radius:36px;border:1px solid rgba(255,255,255,.7)}
+footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--glass-border)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header,.pill,.marquee,.product,.feat,.faq-item,.stat,footer{background:rgba(255,255,255,.94)}
+ .alt{background:rgba(245,248,253,.94)}
+ .phone-body{background:rgba(230,240,255,.96)}
+}
+@media(max-width:899px){
+ .bg-blobs i{filter:blur(44px);opacity:.55}
+ header,.product,.feat,.faq-item{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+
+/* reviews */
+.reviews-summary{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.reviews-summary .avg{font-size:34px;font-weight:850;letter-spacing:-.03em}
+.reviews-summary .based{color:var(--muted);font-weight:650;font-size:14px;width:100%}
+.stars{display:inline-flex;gap:2px;vertical-align:middle}
+.stars svg{width:20px;height:20px}
+.stars .on{fill:#F5A623}
+.stars .off{fill:rgba(16,24,40,.16)}
+.reviews-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px;text-align:left}
+.review{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:18px;padding:22px;transition:transform .3s var(--ease),background .3s}
+.review:hover{transform:translateY(-5px);background:var(--glass-strong)}
+.review:active{transform:scale(.985)}
+.review-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:rgba(11,95,255,.85);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.65)}
+.review-name{font-weight:800;font-size:16px;line-height:1.25}
+.review-text{color:var(--muted);font-size:15px;margin-top:10px;white-space:pre-line}
+.reviews-empty{max-width:560px;margin:28px auto 0;background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:18px;padding:30px 24px;text-align:center}
+.reviews-empty .stars svg{width:26px;height:26px}
+.reviews-empty h3{font-size:20px;margin:12px 0 6px}
+.reviews-empty p{color:var(--muted);font-size:15px}
+@media(min-width:900px){.reviews-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.review,.reviews-empty{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.review,.reviews-empty{background:rgba(255,255,255,.94)}}
+</style>
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="announce"></div>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img src="logo.png" alt="Gravexion logo"><b>Gravexion</b></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#products">Kits</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+<a class="btn small dl" href="#" data-dl-label="Download"><span class="dl-label">Download</span></a>
+</div></header>
+<main>
+<div class="wrap hero">
+<div class="hero-copy">
+<span class="pill" id="heroEyebrow">Specially designed for MSBTE students</span>
+<h1 id="heroTitle"><span class="line">Solved PYQs,</span><span class="line blue">ready for exams.</span></h1>
+<p class="sub" id="heroSub">Gravexion is specially designed for MSBTE students — fully solved previous-year papers, notes and exam kits aligned with the MSBTE syllabus, protected in your personal library and ready whenever you study.</p>
+<a class="btn dl" href="#" data-dl-label="Download Android App"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dl-label">Download Android App</span></a>
+<div class="note" id="verNote">Free to download · Latest version</div>
+<a class="hero-link" href="#products">See available kits</a>
+</div>
+<div>
+<div class="phone-scene" id="phoneScene">
+<div class="phone-float"><div class="phone3d" id="phone3d">
+
+<div class="phone-body"><div class="phone-cam"></div>
+<div class="phone-screen"><img src="app-home.jpg" alt="Gravexion app library in white theme showing a solved PYQ kit" width="720" height="1235"><div class="phone-glare"></div></div>
+</div>
+</div></div>
+</div>
+<div class="phone-shadow"></div>
+</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section style="padding:40px 0"><div class="wrap">
+<div class="stats">
+<div class="stat reveal"><b data-count="28">0</b><span>Questions solved per paper</span></div>
+<div class="stat reveal"><b data-count="21">0</b><span>Pages in DCCN solved kit</span></div>
+<div class="stat reveal"><b data-count="50" data-suffix="%">0</b><span>Off on DCCN kit now</span></div>
+</div>
+</div></section>
+
+<section class="alt" id="products"><div class="wrap">
+<div class="center reveal"><div class="eyebrow">Available now</div><h2>Real kits, clear prices</h2>
+<p class="lead">Every question in the paper is solved — not only the ones the paper says to attempt. Answers follow the syllabus and are sized by marks, with labelled diagrams you can draw on an A5 answer sheet.</p></div>
+<div class="products">
+<div class="product reveal left"><span class="tag">SOLVED PYQ · PDF · 21 PAGES</span>
+<h3>Data Communication and Computer Network — 314318</h3>
+<p>Semester 4 · MSBTE K Scheme · Fully solved previous-year paper with diagrams for OSI model, topologies, CRC and more.</p>
+<div class="price">₹49.50 <span class="strike">₹99.00</span> <span class="off">50% off</span></div></div>
+<div class="product reveal right"><span class="tag">SOLVED PYQ · PDF</span>
+<h3>Mathematics for Machine Learning — 314320</h3>
+<p>Semester 4 · MSBTE K Scheme · Fully solved previous-year paper step by step — partial differentiation, matrices, numerical methods and LPP.</p>
+<div class="price">See price in app</div></div>
+</div>
+</div></section>
+
+<section><div class="wrap reveal left">
+<div class="eyebrow">How answers are written</div>
+<h2 id="s1Title">The way examiners give marks</h2>
+<p class="lead" id="s1Text">Definition or given data first, then the diagram or table, then the main points with keywords, an example or checking step, and a conclusion. Two-mark answers stay short, six-mark answers are complete.</p>
+</div></section>
+
+<section class="alt"><div class="wrap reveal right">
+<div class="eyebrow">Your library</div>
+<h2 id="s2Title">Bought once, yours in the app</h2>
+<p class="lead" id="s2Text">Kits open only inside your Gravexion account, with your name watermarked. Download them for offline study and continue reading from the page you left.</p>
+</div></section>
+
+<section id="how"><div class="wrap center">
+<h2 class="reveal">Start in three steps</h2>
+<ol class="steps">
+<li class="reveal"><span class="n">1</span><div><b>Download the app</b><br><span>Install the APK from this page. Android may show a Play Protect warning because Gravexion is not on the Play Store yet — tap “Install anyway”.</span></div></li>
+<li class="reveal"><span class="n">2</span><div><b>Login with Google</b><br><span>Choose your branch and semester once. No password to remember.</span></div></li>
+<li class="reveal"><span class="n">3</span><div><b>Pay with UPI, study instantly</b><br><span>PhonePe, Google Pay, Paytm or BHIM. Payment verifies automatically and the kit unlocks in your library — no UTR entry.</span></div></li>
+</ol>
+</div></section>
+
+<section class="alt" id="features"><div class="wrap">
+<div class="center reveal"><div class="eyebrow">What you get</div><h2>Built for exam season</h2></div>
+<div class="grid" id="featGrid"></div>
+</div></section>
+
+<section><div class="wrap story reveal zoom">
+<h2 id="storyTitle">Why Gravexion exists</h2>
+<p id="storyText">This semester is short and the syllabus is not. Gravexion keeps solved papers and study kits in one protected library, so MSBTE students spend their time studying instead of hunting for material the night before the exam.</p>
+</div></section>
+
+
+<section class="alt" id="reviews"><div class="wrap">
+<div class="center reveal"><div class="eyebrow">Student reviews</div><h2>What students say</h2>
+<p class="lead">Real reviews from Gravexion students.</p>
+<div id="reviewsSummary"></div></div>
+<div id="reviewsList"></div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px">
+<div class="center reveal"><div class="eyebrow">Good to know</div><h2>Your questions, answered</h2></div>
+<div id="faqList"></div>
+</div></section>
+
+<div class="wrap cta reveal zoom">
+<img src="logo.png" alt="Gravexion logo">
+<h2>Get Gravexion on Android</h2>
+<p>Solved PYQs for MSBTE, protected in your own library.</p>
+<a class="btn blue dl" href="#" data-dl-label="Download Latest Version"><span class="dl-label">Download Latest Version</span></a>
+<div style="color:var(--muted);font-size:14px;margin-top:12px" id="verNote2">Latest version</div>
+</div>
+</main>
+<footer><div class="wrap">
+<span><b style="color:var(--ink)">Gravexion</b> · Specially designed for MSBTE students · Aligned with the MSBTE syllabus</span>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<a class="btn small blue dl" href="#" data-dl-label="Download App"><span class="dl-label">Download App</span></a>
+</div></footer>
+<script>
+const SB="https://clskxelkfrqahvxxwckr.supabase.co";
+const KEY="sb_publishable_qPKCJEMq8Hj9o7VPan4SGA_d8aKFzA5";
+const DEFAULTS={
+ announcement:{enabled:false,text:""},
+ hero:{eyebrow:"Specially designed for MSBTE students",title:"Solved PYQs, ready for exams.",sub:"Gravexion is specially designed for MSBTE students — fully solved previous-year papers, notes and exam kits aligned with the MSBTE syllabus, protected in your personal library and ready whenever you study."},
+ sections:[
+  {title:"The way examiners give marks",text:"Definition or given data first, then the diagram or table, then the main points with keywords, an example or checking step, and a conclusion. Two-mark answers stay short, six-mark answers are complete."},
+  {title:"Bought once, yours in the app",text:"Kits open only inside your Gravexion account, with your name watermarked. Download them for offline study and continue reading from the page you left."}],
+ features:[
+  {title:"Every question solved",text:"Even the optional questions the paper says you may skip — all 26 to 28 questions answered."},
+  {title:"Within syllabus, sized by marks",text:"Answers checked against the subject syllabus and written for full marks."},
+  {title:"Diagrams you can copy",text:"Simple labelled diagrams made to redraw quickly on an A5 answer sheet."},
+  {title:"Maths step by step",text:"Numerical answers with full working, not just the final result."},
+  {title:"Automatic UPI payment",text:"Pay with PhonePe, Google Pay or Paytm. The kit unlocks automatically — no UTR, no waiting for approval."},
+  {title:"Protected offline library",text:"PDF, video and other kits stay inside the app. Download once and study without internet."}],
+ story:{title:"Why Gravexion exists",text:"This semester is short and the syllabus is not. Gravexion keeps solved papers and study kits in one protected library, so MSBTE students spend their time studying instead of hunting for material the night before the exam."},
+ faq:[
+  {q:"Is the app free?",a:"Downloading and browsing is free. You pay only for the kits you choose. The DCCN 314318 solved paper is ₹49.50, shown clearly in the app before payment."},
+  {q:"Why does Android show a warning while installing?",a:"Gravexion is distributed directly as an APK instead of through the Play Store, so Play Protect may warn about an unknown developer. Tap “Install anyway”. The app asks only for notification permission, after login."},
+  {q:"How do I pay?",a:"With any UPI app — PhonePe, Google Pay, Paytm or BHIM. Payment verifies automatically and your kit unlocks in your library."},
+  {q:"Can I share a purchased kit?",a:"Kits are protected inside your account with your watermark and cannot be exported or shared. This keeps prices low for every student."},
+  {q:"Which subjects are available?",a:"DCCN 314318 and Mathematics for Machine Learning 314320 solved papers are live now. More branches, semesters and kits are added regularly — check the store inside the app."}],
+ supportEmail:"gravexion09@gmail.com"
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* marquee */
+(function(){const items=["<b>DCCN 314318</b> Fully Solved","<b>Mathematics for Machine Learning 314320</b> Fully Solved","Designed for MSBTE syllabus","Every question answered","Diagrams for A5 answer sheet","Automatic UPI unlock","Protected offline library","MSBTE K Scheme"];
+const half=items.map(i=>`<span>${i}</span>`).join("");marqueeTrack.innerHTML=half+half;})();
+/* scroll reveal + counters */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);
+ const c=e.target.querySelector("[data-count]");if(c)countUp(c);}})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+function observeReveals(){document.querySelectorAll(".reveal:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el);});}
+function countUp(el){const target=+el.dataset.count,suffix=el.dataset.suffix||"";
+ if(reduced){el.textContent=target+suffix;return;}
+ const t0=performance.now(),dur=1400;
+ (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+  el.textContent=Math.round(target*e)+suffix;if(p<1)requestAnimationFrame(tick);})(t0);}
+/* 3D phone tilt + parallax */
+(function(){const scene=document.getElementById("phoneScene"),phone=document.getElementById("phone3d");
+ if(reduced||!scene||!matchMedia("(min-width:900px)").matches)return;let raf=null;
+ function setTilt(x,y){phone.style.setProperty("--ry",(x*22-11-8)+"deg");phone.style.setProperty("--rx",(6-y*14)+"deg");}
+ scene.addEventListener("pointermove",e=>{const r=scene.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setTilt(x,y));});
+ scene.addEventListener("pointerleave",()=>{phone.style.setProperty("--ry","-14deg");phone.style.setProperty("--rx","6deg");});
+ let ticking=false;
+ addEventListener("scroll",()=>{if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{const y=scrollY;if(y<700)scene.style.transform=`translateY(${y*.06}px)`;ticking=false;});},{passive:true});
+})();
+function render(c){
+ const a=c.announcement||{};
+ if(a.enabled&&a.text){const el=document.getElementById("announce");el.textContent=a.text;el.style.display="block";}
+ const h=c.hero||{};
+ if(h.eyebrow)heroEyebrow.textContent=h.eyebrow;
+ if(h.title){const parts=String(h.title).trim().split(/(?<=[.!?])\s+/).filter(Boolean);let first=parts.slice(0,-1).join(" "),second=parts[parts.length-1]||"";if(!first){const words=second.split(/\s+/);const cut=Math.max(1,Math.ceil(words.length/2));first=words.slice(0,cut).join(" ");second=words.slice(cut).join(" ");}heroTitle.innerHTML=`<span class="line">${esc(first)}</span>${second?`<span class="line blue">${esc(second)}</span>`:""}`;}
+ if(h.sub)heroSub.textContent=h.sub;
+ const s=c.sections||[];
+ if(s[0]){s1Title.textContent=s[0].title||s1Title.textContent;s1Text.textContent=s[0].text||s1Text.textContent;}
+ if(s[1]){s2Title.textContent=s[1].title||s2Title.textContent;s2Text.textContent=s[1].text||s2Text.textContent;}
+ featGrid.innerHTML=(c.features||[]).map((f,i)=>`<div class="feat reveal ${i%2?"right":"left"}"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("");
+ if(c.story){storyTitle.textContent=c.story.title||storyTitle.textContent;storyText.textContent=c.story.text||storyText.textContent;}
+ faqList.innerHTML=(c.faq||[]).map(f=>`<div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false">${esc(f.q)}<span class="chev">+</span></button><div class="faq-a"><div><p>${esc(f.a)}</p></div></div></div>`).join("");
+ faqList.querySelectorAll(".faq-q").forEach(btn=>btn.addEventListener("click",()=>{
+  const item=btn.parentElement,wasOpen=item.classList.contains("open");
+  faqList.querySelectorAll(".faq-item.open").forEach(o=>{o.classList.remove("open");o.querySelector(".faq-q").setAttribute("aria-expanded","false");});
+  if(!wasOpen){item.classList.add("open");btn.setAttribute("aria-expanded","true");}
+ }));
+ observeReveals();
+}
+
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg>';
+function starsHtml(rating){const r=Math.max(0,Math.min(5,Math.round(+rating||0)));
+ return `<span class="stars" role="img" aria-label="${r} out of 5 stars">${[1,2,3,4,5].map(i=>STAR.replace("<svg",`<svg class="${i<=r?"on":"off"}"`)).join("")}</span>`;}
+function normalizeReviews(raw){
+ /* Accepts website_reviews {items:[{name,rating,text}]} and
+    product_reviews rows [{display_name,rating,review_text}]. */
+ const arr=Array.isArray(raw)?raw:(raw&&(raw.items||raw.reviews))||[];
+ return arr.map(r=>r&&({
+  name:String(r.name||r.display_name||"").trim(),
+  rating:+r.rating||0,
+  text:String(r.text||r.review_text||"").trim()
+ })).filter(r=>r&&(r.name||r.text)&&r.rating>=1&&r.rating<=5);
+}
+function renderReviews(raw){
+ const seen=new Set(),items=[];
+ for(const r of normalizeReviews(raw)){
+  const k=(r.name+"|"+r.rating+"|"+r.text).toLowerCase();
+  if(seen.has(k))continue;seen.add(k);items.push(r);
+  if(items.length>=30)break;
+ }
+ const list=document.getElementById("reviewsList"),sum=document.getElementById("reviewsSummary");
+ if(!items.length){
+  sum.innerHTML="";
+  list.innerHTML=`<div class="reviews-empty reveal">${starsHtml(0)}<h3>Reviews coming soon</h3><p>Student reviews will appear here soon. Download the app and be one of the first to share your experience.</p></div>`;
+ }else{
+  const avg=items.reduce((a,r)=>a+(+r.rating||0),0)/items.length;
+  sum.innerHTML=`<div class="reviews-summary"><span class="avg">${avg.toFixed(1)}</span>${starsHtml(avg)}<span class="based">Based on ${items.length} student review${items.length===1?"":"s"}</span></div>`;
+  list.innerHTML=`<div class="reviews-grid">${items.map((r,i)=>`
+   <article class="review reveal ${i%3===0?"left":i%3===2?"right":""}">
+    <div class="review-head"><span class="review-avatar" aria-hidden="true">${esc(String(r.name||"S").trim().charAt(0).toUpperCase()||"S")}</span>
+    <span class="review-name">${esc(r.name||"Gravexion student")}</span></div>
+    ${starsHtml(r.rating)}
+    <p class="review-text">${esc(r.text||"")}</p>
+   </article>`).join("")}</div>`;
+ }
+ observeReveals();
+}
+/* Download buttons: every .dl (header, hero, CTA, footer) takes its href
+   and version label from settings.app_update — nothing is hardcoded, so
+   publishing a new version in Admin updates the whole page. */
+function applyAppUpdate(u){
+ if(!u||typeof u!=="object")return;
+ const apk=String(u.apkUrl||u.apk_url||"").trim();
+ const name=String(u.versionName??u.version_name??"").trim().replace(/^v/i,"");
+ const code=u.versionCode??u.version_code;
+ const hasCode=code!==undefined&&code!==null&&String(code).trim()!=="";
+ const ver=[name?"v"+name:"",hasCode?"("+String(code).trim()+")":""].filter(Boolean).join(" ");
+ if(/^https:\/\//i.test(apk))
+  document.querySelectorAll(".dl").forEach(b=>b.href=apk);
+ if(ver){
+  document.querySelectorAll(".dl").forEach(b=>{
+   const label=b.querySelector(".dl-label");
+   if(label)label.textContent=(b.dataset.dlLabel||"Download")+" "+ver;
+  });
+  verNote.textContent="Free to download · Latest version "+ver;
+  verNote2.textContent="Latest version "+ver;
+ }
+}
+/* Reviews: approved in-app product_reviews merged with the curated
+   website_reviews setting. No placeholder/fake reviews — the empty
+   state shows when neither source has any. */
+let websiteReviews=[],productReviews=[];
+function refreshReviews(){renderReviews([...productReviews,...websiteReviews]);}
+const SB_HEADERS={apikey:KEY,Authorization:"Bearer "+KEY};
+function loadProductReviews(){
+ /* Approval column name may be approved / is_approved / status; try each
+    server-side filter and fail closed (show none) rather than ever
+    showing an unapproved review. */
+ const filters=["approved=eq.true","is_approved=eq.true","status=eq.approved"];
+ (function next(i){
+  if(i>=filters.length)return;
+  fetch(`${SB}/rest/v1/product_reviews?select=display_name,rating,review_text&limit=30&${filters[i]}`,{headers:SB_HEADERS})
+   .then(async r=>{
+    if(r.ok)return r.json();
+    const e=await r.json().catch(()=>({}));
+    if(e.code==="PGRST205")return null; /* table not created yet */
+    throw new Error("product_reviews "+r.status);
+   })
+   .then(rows=>{if(rows===null)return;
+    productReviews=Array.isArray(rows)?rows:[];refreshReviews();})
+   .catch(()=>next(i+1));
+ })(0);
+}
+function loadSettings(attempt){
+ fetch(`${SB}/rest/v1/settings?select=key,value&key=in.(app_update,website_content,website_reviews)`,{headers:SB_HEADERS})
+  .then(r=>{if(!r.ok)throw new Error("settings "+r.status);return r.json();})
+  .then(rows=>{
+   const m={};(rows||[]).forEach(r=>m[r.key]=r.value||{});
+   applyAppUpdate(m.app_update);
+   if(m.website_content&&Object.keys(m.website_content).length)render({...DEFAULTS,...m.website_content});
+   websiteReviews=normalizeReviews(m.website_reviews);
+   refreshReviews();
+  })
+  .catch(()=>{if(!attempt)setTimeout(()=>loadSettings(1),2500);});
+}
+render(DEFAULTS);
+renderReviews([]);
+loadSettings(0);
+loadProductReviews();
+</script>
+</body>
+</html>
