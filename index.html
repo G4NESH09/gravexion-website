@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#0B5FFF;--ink:#101828;--muted:#52627A;--bg:#fff;--soft:#F5F8FD;--line:#E2EAF5;--green:#0E9F5D;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--blue:#0B5FFF;--accent:#00A3FF;--blue-rgb:11,95,255;--accent-rgb:0,163,255;--bg-rgb:255,255,255;--ink:#101828;--muted:#52627A;--bg:#fff;--soft:#F5F8FD;--line:#E2EAF5;--green:#0E9F5D;--ease:cubic-bezier(.22,1,.36,1)}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:clip;width:100%}
 img{display:block;max-width:100%}
@@ -218,6 +218,19 @@ footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backd
 .shared-product img{width:100%;aspect-ratio:1600/546;object-fit:cover;border-radius:14px}
 .shared-product h2{font-size:24px;margin:12px 0 6px}.shared-product .sp-price{font-size:20px;font-weight:800;color:var(--blue,#0B5FFF)}
 .shared-product .sp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* Branding (admin Theme): vars are set from settings.theme/branding by
+   applyBranding(); defaults above keep the original blue/white look. */
+body{background:linear-gradient(160deg,rgba(var(--accent-rgb),.14) 0%,var(--bg) 38%,rgba(var(--blue-rgb),.12) 72%,rgba(var(--accent-rgb),.08) 100%)}
+.bg-blobs i:nth-child(1){background:rgba(var(--blue-rgb),.45)}
+.bg-blobs i:nth-child(2){background:rgba(var(--accent-rgb),.40)}
+.bg-blobs i:nth-child(3){background:rgba(var(--accent-rgb),.28)}
+header{background:rgba(var(--bg-rgb),.55)}
+.pill{border-color:rgba(var(--blue-rgb),.35);background:rgba(var(--blue-rgb),.08);color:var(--blue)}
+.btn.blue{background:rgba(var(--blue-rgb),.82)}
+.product:hover,.feat:hover{border-color:rgba(var(--blue-rgb),.35)}
+.product .tag,.faq-q .chev{background:rgba(var(--blue-rgb),.10);color:var(--blue)}
+.steps .n,.review-avatar{background:rgba(var(--blue-rgb),.85);box-shadow:0 6px 18px rgba(var(--blue-rgb),.30)}
+.phone-body{background:linear-gradient(145deg,rgba(var(--bg-rgb),.75),rgba(var(--accent-rgb),.18));box-shadow:0 24px 60px rgba(var(--blue-rgb),.25),inset 0 1px 0 rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -486,11 +499,40 @@ function loadProductReviews(){
    .catch(()=>next(i+1));
  })(0);
 }
+/* Branding from Admin > Theme & Settings: settings.theme
+   {primary,accent,background,logo_url} and settings.branding {logo_url}.
+   Fallbacks stay the built-in logo.png and blue/white theme. */
+function applyBranding(theme,branding){
+ const t=theme||{},b=branding||{};
+ const hex=v=>/^#[0-9a-fA-F]{6}$/.test(String(v||"").trim())?String(v).trim().toUpperCase():null;
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const mix=(h1,h2,f)=>"#"+rgb(h1).map((v,i)=>Math.round(v+(rgb(h2)[i]-v)*f).toString(16).padStart(2,"0")).join("").toUpperCase();
+ const primary=hex(t.primary),accent=hex(t.accent),bg=hex(t.background);
+ const root=document.documentElement.style;
+ if(primary){root.setProperty("--blue",primary);root.setProperty("--blue-rgb",rgb(primary).join(","));}
+ if(accent){root.setProperty("--accent",accent);root.setProperty("--accent-rgb",rgb(accent).join(","));}
+ if(bg){root.setProperty("--bg",bg);root.setProperty("--bg-rgb",rgb(bg).join(","));}
+ const base=bg||"#FFFFFF",main=primary||"#0B5FFF";
+ root.setProperty("--soft",mix(base,main,.06));
+ root.setProperty("--line",mix(base,main,.14));
+ root.setProperty("--glass",`rgba(${rgb(base).join(",")},.55)`);
+ root.setProperty("--glass-strong",`rgba(${rgb(base).join(",")},.72)`);
+ root.setProperty("--glass-border",`rgba(${rgb(base).join(",")},.65)`);
+ root.setProperty("--glass-shadow",`0 8px 32px rgba(${rgb(main).join(",")},.14)`);
+ if(primary){const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",primary);}
+ const logo=String(t.logo_url||b.logo_url||"").trim();
+ if(/^https:\/\//i.test(logo)){
+  document.querySelectorAll('.brand img,.cta img,img[alt="Gravexion logo"]').forEach(img=>{
+   img.onerror=()=>{img.onerror=null;img.src="logo.png";};img.src=logo;});
+  const icon=document.querySelector('link[rel="icon"]');if(icon)icon.href=logo;
+ }
+}
 function loadSettings(attempt){
- fetch(`${SB}/rest/v1/settings?select=key,value&key=in.(app_update,website_content,website_reviews)`,{headers:SB_HEADERS})
+ fetch(`${SB}/rest/v1/settings?select=key,value&key=in.(app_update,website_content,website_reviews,theme,branding)`,{headers:SB_HEADERS})
   .then(r=>{if(!r.ok)throw new Error("settings "+r.status);return r.json();})
   .then(rows=>{
    const m={};(rows||[]).forEach(r=>m[r.key]=r.value||{});
+   applyBranding(m.theme,m.branding);
    applyAppUpdate(m.app_update);
    if(m.website_content&&Object.keys(m.website_content).length)render({...DEFAULTS,...m.website_content});
    websiteReviews=normalizeReviews(m.website_reviews);
