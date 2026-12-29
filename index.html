@@ -214,6 +214,10 @@ footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backd
 @media(min-width:900px){.reviews-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:899px){.review,.reviews-empty{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.review,.reviews-empty{background:rgba(255,255,255,.94)}}
+.shared-product{margin:18px auto 0;max-width:760px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:18px;text-align:left;box-shadow:var(--glass-shadow)}
+.shared-product img{width:100%;aspect-ratio:1600/546;object-fit:cover;border-radius:14px}
+.shared-product h2{font-size:24px;margin:12px 0 6px}.shared-product .sp-price{font-size:20px;font-weight:800;color:var(--blue,#0B5FFF)}
+.shared-product .sp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 </style>
 </head>
 <body>
@@ -225,6 +229,7 @@ footer{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backd
 <a class="btn small dl" href="#" data-dl-label="Download"><span class="dl-label">Download</span></a>
 </div></header>
 <main>
+<div class="wrap"><div id="sharedProduct"></div></div>
 <div class="wrap hero">
 <div class="hero-copy">
 <span class="pill" id="heroEyebrow">Specially designed for MSBTE students</span>
@@ -497,6 +502,35 @@ render(DEFAULTS);
 renderReviews([]);
 loadSettings(0);
 loadProductReviews();
+/* Shared product link ?product=<id>: show that kit, Open in app, Download */
+(function(){
+ const id=new URLSearchParams(location.search).get("product");
+ if(!id)return;
+ const box=document.getElementById("sharedProduct");
+ const deep="gravexion://product/"+encodeURIComponent(id);
+ box.innerHTML=`<div class="shared-product"><div class="eyebrow">Shared kit</div><h2>Loading kit\u2026</h2>
+ <div class="sp-actions"><a class="btn" href="${deep}">Open in app</a>
+ <a class="btn dl" href="#"><span class="dl-label">Download</span></a></div></div>`;
+ // Try opening the app once if installed; page stays if not.
+ setTimeout(()=>{location.href=deep;},600);
+ fetch(`${SB}/rest/v1/products?select=*&id=eq.${encodeURIComponent(id)}&is_published=eq.true`,{headers:SB_HEADERS})
+  .then(r=>r.ok?r.json():[]).then(rows=>{
+   const p=rows&&rows[0]; if(!p){box.querySelector("h2").textContent="Kit not found";return;}
+   const disc=+p.discount_percent||0, gst=p.gst_percent==null?18:+p.gst_percent;
+   const fin=(+p.price||0)*(1-disc/100)*(1+gst/100);
+   const cover=p.cover_url||p.cover_image_url||"";
+   box.innerHTML=`<div class="shared-product">${cover?`<img src="${esc(cover)}" alt="">`:""}
+   <div class="eyebrow">${esc(p.category_name||"Gravexion kit")}</div>
+   <h2>${esc(p.title||"Gravexion kit")}</h2>
+   <p>${esc((p.description||"").slice(0,220))}</p>
+   <div class="sp-price">${fin<=0.005?"FREE":"\u20B9"+fin.toFixed(2)}${disc?` <span class="off">${disc}% off</span>`:""}</div>
+   <div class="sp-actions"><a class="btn" href="${deep}">Open in app</a>
+   <a class="btn dl" href="#"><span class="dl-label">Download app</span></a></div>
+   <p class="note">New here? Download the app, log in, then tap Open in app to see this kit.</p></div>`;
+   loadSettings(0);
+  }).catch(()=>{});
+})();
+
 </script>
 </body>
 </html>
